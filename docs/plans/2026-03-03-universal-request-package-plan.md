@@ -63,7 +63,7 @@ git commit -m "test(request): add compatibility contracts for request features"
 ### Task 2: Scaffold new package and install Vue Query dependency
 
 **Files:**
-- Modify: `apps/web-antdv-next/package.json`
+- Modify: `apps/develop-ms/package.json`
 - Create: `packages/effects/data-fetch/package.json`
 - Create: `packages/effects/data-fetch/tsconfig.json`
 - Create: `packages/effects/data-fetch/src/index.ts`
@@ -85,7 +85,7 @@ Expected: FAIL.
 
 - Add `@tanstack/vue-query` to:
   - `packages/effects/data-fetch/package.json`
-  - `apps/web-antdv-next/package.json`
+  - `apps/develop-ms/package.json`
 - add package skeleton + placeholder exports.
 
 **Step 4: Run to verify GREEN**
@@ -96,7 +96,7 @@ Expected: PASS.
 **Step 5: Commit**
 
 ```bash
-git add apps/web-antdv-next/package.json packages/effects/data-fetch
+git add apps/develop-ms/package.json packages/effects/data-fetch
 git commit -m "feat(request): scaffold data-fetch package and vue-query deps"
 ```
 
@@ -213,9 +213,9 @@ git commit -m "feat(request): add graphql client"
 - Create: `packages/effects/data-fetch/src/query/client.ts`
 - Create: `packages/effects/data-fetch/src/query/options.ts`
 - Test: `packages/effects/data-fetch/src/query/client.test.ts`
-- Create: `apps/web-antdv-next/src/api/query-client.ts`
-- Modify: `apps/web-antdv-next/src/bootstrap.ts`
-- Test: `apps/web-antdv-next/src/api/query-client.test.ts`
+- Create: `apps/develop-ms/src/api/query-client.ts`
+- Modify: `apps/develop-ms/src/bootstrap.ts`
+- Test: `apps/develop-ms/src/api/query-client.test.ts`
 
 **Step 1: Write failing tests**
 
@@ -229,7 +229,7 @@ Cover:
 
 Run:
 - `pnpm test:unit packages/effects/data-fetch/src/query/client.test.ts`
-- `pnpm test:unit apps/web-antdv-next/src/api/query-client.test.ts`
+- `pnpm test:unit apps/develop-ms/src/api/query-client.test.ts`
 Expected: FAIL.
 
 **Step 3: Implement minimal integration**
@@ -244,7 +244,7 @@ Re-run the same two test commands; expected PASS.
 **Step 5: Commit**
 
 ```bash
-git add packages/effects/data-fetch/src/query apps/web-antdv-next/src/api/query-client.ts apps/web-antdv-next/src/bootstrap.ts apps/web-antdv-next/src/api/query-client.test.ts
+git add packages/effects/data-fetch/src/query apps/develop-ms/src/api/query-client.ts apps/develop-ms/src/bootstrap.ts apps/develop-ms/src/api/query-client.test.ts
 git commit -m "feat(web): integrate vue-query with unified request package"
 ```
 
@@ -283,5 +283,5 @@ git commit -m "docs(request): add full-parity migration and usage guide"
 - New package includes **all** capabilities from `packages/effects/request`.
 - Compatibility contract tests pass and prevent regressions.
 - New package also supports REST + GraphQL + Vue Query integration.
-- `@tanstack/vue-query` is installed and wired in `web-antdv-next`.
+- `@tanstack/vue-query` is installed and wired in `develop-ms`.
 - Full unit tests and type checks pass.

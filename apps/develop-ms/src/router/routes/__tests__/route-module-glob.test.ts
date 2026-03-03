@@ -7,7 +7,7 @@ describe('route module glob pattern', () => {
   it('excludes vitest files at glob source', () => {
     const indexPath = path.resolve(
       process.cwd(),
-      'apps/web-antdv-next/src/router/routes/index.ts',
+      'apps/develop-ms/src/router/routes/index.ts',
     );
     const content = readFileSync(indexPath, 'utf-8');
 

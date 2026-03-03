@@ -1,157 +1,77 @@
-<div align="center">
-  <a href="https://github.com/anncwb/vue-vben-admin">
-    <img alt="VbenAdmin Logo" width="215" src="https://unpkg.com/@vbenjs/static-source@0.1.7/source/logo-v1.webp">
-  </a>
-  <br>
-  <br>
+# 指标语义开发平台
 
-[![license](https://img.shields.io/github/license/anncwb/vue-vben-admin.svg)](LICENSE)
+## 项目说明
+指标语义开发平台是一个基于 Monorepo 的前端工程，面向指标语义化配置、展示与相关业务能力扩展。项目采用模块化分层设计，支持多包协同开发与统一构建发布。
 
-  <h1>Vue Vben Admin</h1>
-</div>
+## 当前技术栈
+- **工程与构建**: `pnpm workspace`、`Turborepo`
+- **前端基础**: `Vue 3`、`TypeScript`、`Vite`
+- **UI 体系**: `antdv-next`（当前主应用）、`Tailwind CSS`
+- **状态与路由**: `Pinia`、`Vue Router`
+- **数据请求**: `Axios`、`@tanstack/vue-query`、`@vben/data-fetch`（统一 REST / GraphQL 请求能力）
+- **国际化**: `vue-i18n`
+- **测试体系**: `Vitest`（单元测试）、`Playwright`（E2E）
+- **代码质量**: `ESLint`、`Stylelint`、`Prettier`、`Commitlint`、`Lefthook`
+- **运行环境**: `Node.js >= 20.19.0`、`pnpm >= 10`
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=vbenjs_vue-vben-admin&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=vbenjs_vue-vben-admin) [![codeql](https://github.com/vbenjs/vue-vben-admin/actions/workflows/codeql.yml/badge.svg)](https://github.com/vbenjs/vue-vben-admin/actions/workflows/codeql.yml) [![build](https://github.com/vbenjs/vue-vben-admin/actions/workflows/build.yml/badge.svg)](https://github.com/vbenjs/vue-vben-admin/actions/workflows/build.yml) [![ci](https://github.com/vbenjs/vue-vben-admin/actions/workflows/ci.yml/badge.svg)](https://github.com/vbenjs/vue-vben-admin/actions/workflows/ci.yml) [![deploy](https://github.com/vbenjs/vue-vben-admin/actions/workflows/deploy.yml/badge.svg)](https://github.com/vbenjs/vue-vben-admin/actions/workflows/deploy.yml)
+## 项目目录功能说明
+- `apps/`: 业务应用入口目录。
+  - `apps/develop-ms`: 当前主前端应用（可视化界面、菜单与业务页面）。
+  - `apps/backend-mock`: 本地 Mock 服务应用（联调与开发阶段接口模拟）。
+- `packages/`: 通用能力与业务基础包目录。
+  - `packages/@core`: 核心基础能力（框架级公共逻辑）。
+  - `packages/constants`: 常量定义（枚举、配置键、全局常量）。
+  - `packages/effects`: 效果层能力聚合（UI 布局、权限、插件、请求等）。
+  - `packages/icons`: 图标资源与图标注册能力。
+  - `packages/locales`: 国际化语言资源与 i18n 配置。
+  - `packages/preferences`: 系统偏好与配置项管理。
+  - `packages/stores`: 全局状态管理封装（Pinia Store）。
+  - `packages/styles`: 全局样式、主题与设计变量。
+  - `packages/types`: 全局 TypeScript 类型声明与模型定义。
+  - `packages/utils`: 工具函数与通用辅助能力。
+- `packages/effects/`: 效果层子模块说明。
+  - `packages/effects/access`: 权限控制与访问策略能力。
+  - `packages/effects/common-ui`: 通用 UI 组件与界面能力封装。
+  - `packages/effects/hooks`: 业务与框架通用 Hooks。
+  - `packages/effects/layouts`: 布局系统能力（页面骨架、导航容器等）。
+  - `packages/effects/plugins`: 应用插件注册与扩展机制。
+  - `packages/effects/request`: 统一请求能力（REST / GraphQL 请求封装及相关能力）。
+- `internal/`: 内部工程化配置包（ESLint、TSConfig、Vite/Tailwind 等共享配置）。
+- `docs/`: 文档站点源码（VitePress）。
+- `scripts/`: 工程脚本与自动化工具目录。
+- `playground/`: 试验性功能、示例与独立验证场景。
 
-**English** | [中文](./README.zh-CN.md) | [日本語](./README.ja-JP.md)
+## 脚本命令（package.json scripts）
+以下命令均在仓库根目录执行。
 
-## Introduction
-
-Vue Vben Admin is a free and open source middle and back-end template. Using the latest `vue3`, `vite`, `TypeScript` and other mainstream technology development, the out-of-the-box middle and back-end front-end solutions can also be used for learning reference.
-
-## Upgrade Notice
-
-This is the latest version, 5.0, and it is not compatible with previous versions. If you are starting a new project, it is recommended to use the latest version. If you wish to view the old version, please use the [v2 branch](https://github.com/vbenjs/vue-vben-admin/tree/v2).
-
-## Features
-
-- **Latest Technology Stack**: Developed with cutting-edge front-end technologies like Vue 3 and Vite
-- **TypeScript**: A language for application-scale JavaScript
-- **Themes**: Multiple theme colors available with customizable options
-- **Internationalization**: Comprehensive built-in internationalization support
-- **Permissions**: Built-in solution for dynamic route-based permission generation
-
-## Preview
-
-- [Vben Admin](https://vben.pro/) - Full version Chinese site
-
-Test Account: vben/123456
-
-<div align="center">
-  <img alt="VbenAdmin Logo" width="100%" src="https://anncwb.github.io/anncwb/images/preview1.png">
-  <img alt="VbenAdmin Logo" width="100%" src="https://anncwb.github.io/anncwb/images/preview2.png">
-  <img alt="VbenAdmin Logo" width="100%" src="https://anncwb.github.io/anncwb/images/preview3.png">
-</div>
-
-### Use Gitpod
-
-Open the project in Gitpod (free online dev environment for GitHub) and start coding immediately.
-
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/vbenjs/vue-vben-admin)
-
-## Documentation
-
-[Document](https://doc.vben.pro/)
-
-## Install and Use
-
-1. Get the project code
-
-```bash
-git clone https://github.com/vbenjs/vue-vben-admin.git
-```
-
-2. Install dependencies
-
-```bash
-cd vue-vben-admin
-npm i -g corepack
-pnpm install
-```
-
-3. Run
-
-```bash
-pnpm dev
-```
-
-4. Build
-
-```bash
-pnpm build
-```
-
-## Change Log
-
-[CHANGELOG](https://github.com/vbenjs/vue-vben-admin/releases)
-
-## How to Contribute
-
-You are very welcome to join! [Raise an issue](https://github.com/anncwb/vue-vben-admin/issues/new/choose) or submit a Pull Request.
-
-**Pull Request Process:**
-
-1. Fork the code
-2. Create your branch: `git checkout -b feat/xxxx`
-3. Submit your changes: `git commit -am 'feat(function): add xxxxx'`
-4. Push your branch: `git push origin feat/xxxx`
-5. Submit `pull request`
-
-## Git Contribution Submission Specification
-
-Reference [vue](https://github.com/vuejs/vue/blob/dev/.github/COMMIT_CONVENTION.md) specification ([Angular](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-angular))
-
-- `feat` Add new features
-- `fix` Fix the problem/BUG
-- `style` The code style is related and does not affect the running result
-- `perf` Optimization/performance improvement
-- `refactor` Refactor
-- `revert` Undo edit
-- `test` Test related
-- `docs` Documentation/notes
-- `chore` Dependency update/scaffolding configuration modification etc.
-- `ci` Continuous integration
-- `types` Type definition file changes
-
-## Browser Support
-
-The `Chrome 80+` browser is recommended for local development
-
-Support modern browsers, not IE
-
-| [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/edge/edge_48x48.png" alt="Edge" width="24px" height="24px" />](http://godban.github.io/browsers-support-badges/)</br>Edge | [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/firefox/firefox_48x48.png" alt="Firefox" width="24px" height="24px" />](http://godban.github.io/browsers-support-badges/)</br>Firefox | [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/chrome/chrome_48x48.png" alt="Chrome" width="24px" height="24px" />](http://godban.github.io/browsers-support-badges/)</br>Chrome | [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/safari/safari_48x48.png" alt="Safari" width="24px" height="24px" />](http://godban.github.io/browsers-support-badges/)</br>Safari |
-| :-: | :-: | :-: | :-: |
-| last 2 versions | last 2 versions | last 2 versions | last 2 versions |
-
-## Maintainer
-
-[@Vben](https://github.com/anncwb)
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=vbenjs/vue-vben-admin&type=Date)](https://star-history.com/#vbenjs/vue-vben-admin&Date)
-
-## Donate
-
-If you think this project is helpful to you, you can help the author buy a cup of coffee to show your support!
-
-![donate](https://unpkg.com/@vbenjs/static-source@0.1.7/source/sponsor.png)
-
-<a style="display: block;width: 100px;height: 50px;line-height: 50px; color: #fff;text-align: center; background: #408aee;border-radius: 4px;" href="https://www.paypal.com/paypalme/cvvben">Paypal Me</a>
-
-## Contributors
-
-<a href="https://openomy.app/github/vbenjs/vue-vben-admin" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.app/svg?repo=vbenjs/vue-vben-admin&chart=bubble&latestMonth=3" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
- </a>
-
-<a href="https://github.com/vbenjs/vue-vben-admin/graphs/contributors">
-  <img alt="Contributors" src="https://contrib.rocks/image?repo=vbenjs/vue-vben-admin" />
-</a>
-
-## Discord
-
-- [Github Discussions](https://github.com/anncwb/vue-vben-admin/discussions)
-
-## License
-
-[MIT © Vben-2020](./LICENSE)
+| 脚本名 | 命令 | 中文说明 |
+| --- | --- | --- |
+| `build` | `cross-env NODE_OPTIONS=--max-old-space-size=8192 turbo build` | 全量构建工作区项目。 |
+| `build:analyze` | `turbo build:analyze` | 构建并输出构建分析信息。 |
+| `build:docker` | `./scripts/deploy/build-local-docker-image.sh` | 构建本地 Docker 镜像。 |
+| `build:docs` | `pnpm run build --filter=@vben/docs` | 仅构建文档站。 |
+| `build:play` | `pnpm run build --filter=@vben/playground` | 仅构建 playground。 |
+| `changeset` | `pnpm exec changeset` | 执行 Changeset 版本变更流程。 |
+| `check` | `pnpm run check:circular && pnpm run check:dep && pnpm run check:type && pnpm check:cspell` | 执行综合检查（循环依赖、依赖规范、类型、拼写）。 |
+| `check:circular` | `vsh check-circular` | 检查循环依赖。 |
+| `check:cspell` | `cspell lint **/*.ts **/README.md .changeset/*.md --no-progress` | 执行英文拼写检查。 |
+| `check:dep` | `vsh check-dep` | 检查依赖声明与使用情况。 |
+| `check:type` | `turbo run typecheck` | 执行全仓 TypeScript 类型检查。 |
+| `clean` | `node ./scripts/clean.mjs` | 清理构建产物与缓存。 |
+| `commit` | `czg` | 使用交互式工具生成规范化提交信息。 |
+| `dev` | `pnpm -F @vben/develop-ms run dev` | 启动主应用（develop-ms）开发服务。 |
+| `dev:develop-ms` | `pnpm -F @vben/develop-ms run dev` | 启动 develop-ms 开发服务。 |
+| `dev:docs` | `pnpm -F @vben/docs run dev` | 启动文档站开发服务。 |
+| `dev:play` | `pnpm -F @vben/playground run dev` | 启动 playground 开发服务。 |
+| `format` | `vsh lint --format` | 自动修复并格式化代码样式。 |
+| `lint` | `vsh lint` | 执行代码风格检查。 |
+| `postinstall` | `pnpm -r run stub --if-present` | 依赖安装后执行各包 stub 脚本。 |
+| `preinstall` | `npx only-allow pnpm` | 安装前校验仅允许使用 pnpm。 |
+| `preview` | `turbo-run preview` | 运行预览流程。 |
+| `publint` | `vsh publint` | 检查包发布质量。 |
+| `reinstall` | `pnpm clean --del-lock && pnpm install` | 清理并重新安装依赖。 |
+| `test:unit` | `vitest run --dom` | 运行单元测试（Vitest）。 |
+| `test:e2e` | `turbo run test:e2e` | 运行端到端测试任务。 |
+| `update:deps` | `npx taze -r -w` | 批量更新依赖版本。 |
+| `version` | `pnpm exec changeset version && pnpm install --no-frozen-lockfile` | 基于 Changeset 生成版本并安装依赖。 |
+| `catalog` | `pnpx codemod pnpm/catalog` | 执行 pnpm catalog 相关 codemod。 |

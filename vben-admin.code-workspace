@@ -5,8 +5,8 @@
       "path": "apps/backend-mock",
     },
     {
-      "name": "@vben/web-antdv-next",
-      "path": "apps/web-antdv-next",
+      "name": "@vben/develop-ms",
+      "path": "apps/develop-ms",
     },
     {
       "name": "@vben/docs",

@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 describe('left menu route modules', () => {
   const modulesDir = path.resolve(
     process.cwd(),
-    'apps/web-antdv-next/src/router/routes/modules',
+    'apps/develop-ms/src/router/routes/modules',
   );
 
   it('keeps only dashboard and profile route modules', () => {
