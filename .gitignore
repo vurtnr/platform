@@ -50,5 +50,6 @@ vite.config.ts.*
 *.sw?
 .history
 .cursor
+worktrees
 AGENTS.md
 CLAUDE.md
