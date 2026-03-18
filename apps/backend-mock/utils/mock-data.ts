@@ -15,6 +15,7 @@ export interface TimezoneOption {
 export const MOCK_USERS: UserInfo[] = [
   {
     id: 0,
+    homePath: '/workspace',
     password: '123456',
     realName: 'Vben',
     roles: ['super'],
@@ -34,7 +35,7 @@ export const MOCK_USERS: UserInfo[] = [
     realName: 'Jack',
     roles: ['user'],
     username: 'jack',
-    homePath: '/analytics',
+    homePath: '/workspace',
   },
 ];
 

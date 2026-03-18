@@ -1,0 +1,38 @@
+{
+  "title": "System Management",
+  "dept": {
+    "title": "Department Management"
+  },
+  "menu": {
+    "title": "Menu Management",
+    "name": "Menu",
+    "type": "Type",
+    "typeCatalog": "Catalog",
+    "typeMenu": "Menu",
+    "typeEmbedded": "Embedded",
+    "typeLink": "Link",
+    "typeButton": "Button",
+    "menuTitle": "Title",
+    "menuName": "Internal Name",
+    "path": "Route Path",
+    "component": "Component",
+    "icon": "Icon",
+    "authCode": "Auth Code",
+    "status": "Status",
+    "parent": "Parent Menu",
+    "keepAlive": "Keep Alive",
+    "affixTab": "Affix Tab",
+    "hideInMenu": "Hide In Menu"
+  },
+  "role": {
+    "title": "Role Management",
+    "name": "Role",
+    "assignMember": "Assign Member",
+    "roleId": "Role ID"
+  },
+  "user": {
+    "title": "User Management",
+    "hrUser": "HR User",
+    "role": "Role Assignment"
+  }
+}

@@ -4,12 +4,12 @@ import {
   setRefreshTokenCookie,
 } from '~/utils/cookie-utils';
 import { generateAccessToken, generateRefreshToken } from '~/utils/jwt-utils';
-import { MOCK_USERS } from '~/utils/mock-data';
 import {
   forbiddenResponse,
   useResponseError,
   useResponseSuccess,
 } from '~/utils/response';
+import { findManagedAuthUserByUsername } from '~/utils/user-management';
 
 export default defineEventHandler(async (event) => {
   const { password, username } = await readBody(event);
@@ -21,11 +21,9 @@ export default defineEventHandler(async (event) => {
     );
   }
 
-  const findUser = MOCK_USERS.find(
-    (item) => item.username === username && item.password === password,
-  );
+  const findUser = findManagedAuthUserByUsername(String(username));
 
-  if (!findUser) {
+  if (!findUser || findUser.password !== password) {
     clearRefreshTokenCookie(event);
     return forbiddenResponse(event, 'Username or password is incorrect.');
   }

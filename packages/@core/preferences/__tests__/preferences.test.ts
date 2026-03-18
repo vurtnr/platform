@@ -1,11 +1,37 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { defaultPreferences } from '../src/config';
-import { PreferenceManager } from '../src/preferences';
 import { isDarkTheme } from '../src/update-css-variables';
 
 describe('preferences', () => {
-  let preferenceManager: PreferenceManager;
+  let preferenceManager: InstanceType<
+    typeof import('../src/preferences').PreferenceManager
+  >;
+
+  const createStorageMock = (): Storage => {
+    const store = new Map<string, string>();
+
+    return {
+      clear: () => {
+        store.clear();
+      },
+      getItem: (key) => {
+        return store.get(key) ?? null;
+      },
+      key: (index) => {
+        return [...store.keys()][index] ?? null;
+      },
+      get length() {
+        return store.size;
+      },
+      removeItem: (key) => {
+        store.delete(key);
+      },
+      setItem: (key, value) => {
+        store.set(key, String(value));
+      },
+    } as Storage;
+  };
 
   // 模拟 window.matchMedia 方法
   vi.stubGlobal(
@@ -21,7 +47,23 @@ describe('preferences', () => {
       removeListener: vi.fn(), // Deprecated
     })),
   );
-  beforeEach(() => {
+  beforeEach(async () => {
+    const localStorage = createStorageMock();
+    const sessionStorage = createStorageMock();
+
+    vi.stubGlobal('localStorage', localStorage);
+    vi.stubGlobal('sessionStorage', sessionStorage);
+
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      value: localStorage,
+    });
+    Object.defineProperty(window, 'sessionStorage', {
+      configurable: true,
+      value: sessionStorage,
+    });
+
+    const { PreferenceManager } = await import('../src/preferences');
     preferenceManager = new PreferenceManager();
   });
 
@@ -221,6 +263,32 @@ describe('preferences', () => {
     });
 
     expect(preferenceManager.getPreferences().theme.mode).toBe('light');
+  });
+
+  it('keeps app overrides ahead of cached preferences during initialization', async () => {
+    window.localStorage.setItem(
+      'testNamespace-preferences',
+      JSON.stringify({
+        value: {
+          app: {
+            accessMode: 'frontend',
+            locale: 'en-US',
+          },
+        },
+      }),
+    );
+
+    await preferenceManager.initPreferences({
+      namespace: 'testNamespace',
+      overrides: {
+        app: {
+          accessMode: 'backend',
+        },
+      },
+    });
+
+    expect(preferenceManager.getPreferences().app.accessMode).toBe('backend');
+    expect(preferenceManager.getPreferences().app.locale).toBe('en-US');
   });
 });
 

@@ -83,8 +83,9 @@ class PreferenceManager {
     const cachedPreferences = this.loadFromCache() || {};
     const mergedPreference = merge(
       {},
+      overrides,
       cachedPreferences,
-      this.initialPreferences,
+      defaultPreferences,
     );
 
     // 更新偏好设置

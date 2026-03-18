@@ -654,9 +654,6 @@ importers:
       '@vben/constants':
         specifier: workspace:*
         version: link:../../packages/constants
-      '@vben/data-fetch':
-        specifier: workspace:*
-        version: link:../../packages/effects/data-fetch
       '@vben/hooks':
         specifier: workspace:*
         version: link:../../packages/effects/hooks
@@ -1444,19 +1441,6 @@ importers:
       '@types/qrcode':
         specifier: 'catalog:'
         version: 1.5.6
-
-  packages/effects/data-fetch:
-    dependencies:
-      '@tanstack/vue-query':
-        specifier: 'catalog:'
-        version: 5.92.9(vue@3.5.27(typescript@5.9.3))
-      '@vben/request':
-        specifier: workspace:*
-        version: link:../request
-    devDependencies:
-      axios-mock-adapter:
-        specifier: 'catalog:'
-        version: 2.1.0(axios@1.13.5)
 
   packages/effects/hooks:
     dependencies:
